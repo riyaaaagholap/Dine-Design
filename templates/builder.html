@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Menu Studio | DINE DESIGN</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='builder.css') }}">
+</head>
+
+<body>
+
+    <nav class="builder-nav">
+        <a href="/" class="logo">DINE DESIGN<span>.</span></a>
+        <span class="studio-label">AI MENU STUDIO</span>
+        <a href="/" class="back-link">← Back to Home</a>
+    </nav>
+
+    <main class="studio-container">
+
+        <header class="studio-intro">
+            <p class="eyebrow">YOUR CREATIVE SPACE</p>
+            <h1>Let's create something<br><span>worth craving.</span></h1>
+            <p>Tell us about your restaurant, share your vision and create a menu that reflects your identity.</p>
+        </header>
+
+        <!-- PROGRESS INDICATOR -->
+
+        <div class="wizard-progress">
+            <div class="progress-step active" data-step="1">
+                <span>01</span>
+                <p>Restaurant</p>
+            </div>
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step" data-step="2">
+                <span>02</span>
+                <p>Requirements</p>
+            </div>
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step" data-step="3">
+                <span>03</span>
+                <p>Visual theme</p>
+            </div>
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step" data-step="4">
+                <span>04</span>
+                <p>Review</p>
+            </div>
+        </div>
+
+        <form id="studioForm">
+
+            <!-- STEP 1: RESTAURANT DETAILS -->
+
+            <section class="wizard-panel active" id="step1">
+
+                <div class="panel-heading">
+                    <p class="step-label">STEP 01 / RESTAURANT IDENTITY</p>
+                    <h2>First, tell us about your restaurant.</h2>
+                    <p>Let's understand your business before we start designing.</p>
+                </div>
+
+                <div class="form-card">
+
+                    <div class="form-group">
+                        <label for="restaurantName">Restaurant name *</label>
+                        <input type="text" id="restaurantName"
+                               placeholder="e.g. The Cherry Table" required>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="restaurantType">Type of restaurant *</label>
+                            <select id="restaurantType" required>
+                                <option value="">Choose business type</option>
+                                <option>Cafe</option>
+                                <option>Restaurant</option>
+                                <option>Cloud Kitchen</option>
+                                <option>Bakery</option>
+                                <option>Food Truck</option>
+                                <option>Fine Dining</option>
+                                <option>Fast Food</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cuisine">Cuisine type *</label>
+                            <select id="cuisine" required>
+                                <option value="">Choose cuisine</option>
+                                <option>Italian</option>
+                                <option>Indian</option>
+                                <option>Chinese</option>
+                                <option>Mexican</option>
+                                <option>Japanese</option>
+                                <option>Continental</option>
+                                <option>American</option>
+                                <option>Multi-cuisine</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="restaurantLocation">Restaurant location</label>
+                            <input type="text" id="restaurantLocation"
+                                   placeholder="e.g. Mumbai, India">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="targetAudience">Target audience</label>
+                            <select id="targetAudience">
+                                <option value="">Select audience</option>
+                                <option>Students</option>
+                                <option>Families</option>
+                                <option>Working Professionals</option>
+                                <option>Young Adults</option>
+                                <option>Premium Customers</option>
+                                <option>General Audience</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="restaurantDescription">Tell us about your restaurant</label>
+                        <textarea id="restaurantDescription"
+                                  placeholder="Describe your restaurant, its atmosphere, speciality and what makes it unique..."></textarea>
+                    </div>
+
+                </div>
+
+                <div class="wizard-actions">
+                    <span class="required-note">* Required fields</span>
+                    <button type="button" class="next-button" data-next="2">
+                        Continue <span>→</span>
+                    </button>
+                </div>
+
+            </section>
+
+
+            <!-- STEP 2: MENU REQUIREMENTS -->
+
+            <section class="wizard-panel" id="step2" hidden>
+
+                <div class="panel-heading">
+                    <p class="step-label">STEP 02 / MENU REQUIREMENTS</p>
+                    <h2>What should your menu look like?</h2>
+                    <p>Give us an idea of the food and experience you want to offer.</p>
+                </div>
+
+                <div class="form-card">
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="menuType">Menu type</label>
+                            <select id="menuType">
+                                <option value="">Select menu type</option>
+                                <option>Breakfast</option>
+                                <option>Lunch</option>
+                                <option>Dinner</option>
+                                <option>All-day Menu</option>
+                                <option>Special Occasion Menu</option>
+                                <option>Seasonal Menu</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dishCount">Approximate number of dishes</label>
+                            <select id="dishCount">
+                                <option value="10">Up to 10 dishes</option>
+                                <option value="15">10–15 dishes</option>
+                                <option value="25">15–25 dishes</option>
+                                <option value="35">25–35 dishes</option>
+                                <option value="50">More than 35 dishes</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label>Choose your menu categories</label>
+
+                        <div class="category-grid">
+                            <label class="choice-card">
+                                <input type="checkbox" name="categories" value="Starters">
+                                Starters
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="checkbox" name="categories" value="Main Course">
+                                Main Course
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="checkbox" name="categories" value="Pizza">
+                                Pizza
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="checkbox" name="categories" value="Pasta">
+                                Pasta
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="checkbox" name="categories" value="Beverages">
+                                Beverages
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="checkbox" name="categories" value="Desserts">
+                                Desserts
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="checkbox" name="categories" value="Salads">
+                                Salads
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="checkbox" name="categories" value="Combos">
+                                Combos
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="priceRange">Preferred price range</label>
+                            <select id="priceRange">
+                                <option value="">Select price range</option>
+                                <option>Budget-friendly</option>
+                                <option>Affordable / Mid-range</option>
+                                <option>Premium</option>
+                                <option>Luxury</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dietaryPreference">Dietary preferences</label>
+                            <select id="dietaryPreference">
+                                <option>All options</option>
+                                <option>Vegetarian</option>
+                                <option>Vegan</option>
+                                <option>Non-vegetarian</option>
+                                <option>Jain-friendly</option>
+                                <option>Gluten-free options</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="menuInstructions">Additional menu instructions</label>
+                        <textarea id="menuInstructions"
+                                  placeholder="Any signature dishes, special ingredients, regional flavours or ideas you want included?"></textarea>
+                    </div>
+
+                </div>
+
+                <div class="wizard-actions">
+                    <button type="button" class="back-button" data-back="1">← Back</button>
+                    <button type="button" class="next-button" data-next="3">
+                        Continue <span>→</span>
+                    </button>
+                </div>
+
+            </section>
+
+
+            <!-- STEP 3: VISUAL THEME -->
+
+            <section class="wizard-panel" id="step3" hidden>
+
+                <div class="panel-heading">
+                    <p class="step-label">STEP 03 / VISUAL IDENTITY</p>
+                    <h2>Let's find your menu's personality.</h2>
+                    <p>Choose a visual direction that reflects your restaurant.</p>
+                </div>
+
+                <div class="form-card">
+
+                    <div class="theme-grid">
+
+                        <label class="theme-card">
+                            <input type="radio" name="menuTheme"
+                                   value="Cherry Editorial" checked>
+                            <div class="theme-preview cherry-theme">
+                                <span>THE CHERRY TABLE</span>
+                                <strong>Made with<br>love & flavour.</strong>
+                                <small>MENU · 2026</small>
+                            </div>
+                            <div class="theme-info">
+                                <strong>Cherry Editorial</strong>
+                                <p>Warm, elegant and premium</p>
+                            </div>
+                        </label>
+
+                        <label class="theme-card">
+                            <input type="radio" name="menuTheme"
+                                   value="Minimal Classic">
+                            <div class="theme-preview minimal-theme">
+                                <span>THE DAILY TABLE</span>
+                                <strong>Simply<br>delicious.</strong>
+                                <small>FRESH · SIMPLE · GOOD</small>
+                            </div>
+                            <div class="theme-info">
+                                <strong>Minimal Classic</strong>
+                                <p>Clean, timeless and refined</p>
+                            </div>
+                        </label>
+
+                        <label class="theme-card">
+                            <input type="radio" name="menuTheme"
+                                   value="Tangerine Pop">
+                            <div class="theme-preview tangerine-theme">
+                                <span>GOOD FOOD CLUB</span>
+                                <strong>Eat happy.<br>Live colourful.</strong>
+                                <small>FOOD · FUN · FLAVOUR</small>
+                            </div>
+                            <div class="theme-info">
+                                <strong>Tangerine Pop</strong>
+                                <p>Vibrant, playful and bold</p>
+                            </div>
+                        </label>
+
+                        <label class="theme-card">
+                            <input type="radio" name="menuTheme"
+                                   value="Dark Luxury">
+                            <div class="theme-preview luxury-theme">
+                                <span>THE GRAND ROOM</span>
+                                <strong>An elevated<br>dining affair.</strong>
+                                <small>EST. 2026</small>
+                            </div>
+                            <div class="theme-info">
+                                <strong>Dark Luxury</strong>
+                                <p>Dramatic, rich and sophisticated</p>
+                            </div>
+                        </label>
+
+                    </div>
+
+                    <div class="form-group custom-theme">
+                        <label for="themeInstructions">Or describe your own visual preference</label>
+                        <textarea id="themeInstructions"
+                                  placeholder="e.g. A rustic Italian look with earthy textures, serif typography and warm photography..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descriptionTone">Dish description tone</label>
+                        <select id="descriptionTone">
+                            <option value="Elegant and appetising">Elegant and appetising</option>
+                            <option value="Fun and conversational">Fun and conversational</option>
+                            <option value="Minimal and sophisticated">Minimal and sophisticated</option>
+                            <option value="Rich and descriptive">Rich and descriptive</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="wizard-actions">
+                    <button type="button" class="back-button" data-back="2">← Back</button>
+                    <button type="button" class="next-button" data-next="4">
+                        Review Details <span>→</span>
+                    </button>
+                </div>
+
+            </section>
+
+
+            <!-- STEP 4: REVIEW -->
+
+            <section class="wizard-panel" id="step4" hidden>
+
+                <div class="panel-heading">
+                    <p class="step-label">STEP 04 / FINAL REVIEW</p>
+                    <h2>Your menu vision, all in one place.</h2>
+                    <p>Review your information before generating your menu.</p>
+                </div>
+
+                <div class="form-card review-card">
+
+                    <div class="review-section">
+                        <span>RESTAURANT DETAILS</span>
+                        <h3 id="reviewRestaurant">Your restaurant</h3>
+                        <p id="reviewBusiness"></p>
+                        <p id="reviewLocation"></p>
+                        <p id="reviewAudience"></p>
+                        <p id="reviewDescription"></p>
+                    </div>
+
+                    <div class="review-section">
+                        <span>MENU REQUIREMENTS</span>
+                        <p id="reviewMenuType"></p>
+                        <p id="reviewDishCount"></p>
+                        <p id="reviewCategories"></p>
+                        <p id="reviewPrice"></p>
+                        <p id="reviewDiet"></p>
+                        <p id="reviewInstructions"></p>
+                    </div>
+
+                    <div class="review-section">
+                        <span>VISUAL IDENTITY</span>
+                        <h3 id="reviewTheme"></h3>
+                        <p id="reviewThemeInstructions"></p>
+                        <p id="reviewTone"></p>
+                    </div>
+
+                </div>
+
+                <div class="wizard-actions">
+                    <button type="button" class="back-button" data-back="3">← Back</button>
+
+                    <button type="button" class="generate-button" id="generateMenu">
+                        ✦ Generate My Menu
+                    </button>
+                </div>
+
+                <p class="form-note">
+                    Your menu will be generated based on the details and preferences you provided.
+                </p>
+
+            </section>
+
+        </form>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='studio.js') }}"></script>
+
+</body>
+</html>

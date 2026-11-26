@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Digital Menu | DINE DESIGN</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='preview.css') }}">
+</head>
+<body>
+
+    <nav class="preview-nav">
+        <a href="/" class="logo">DINE DESIGN<span>.</span></a>
+        <div class="nav-actions">
+            <a href="/editor" class="back-link">← Back to Editor</a>
+            <button id="printMenu" class="print-button">Print / Save PDF ↗</button>
+        </div>
+    </nav>
+
+    <main class="preview-container">
+
+        <header class="menu-cover">
+            <p class="eyebrow">A TASTE OF SOMETHING SPECIAL</p>
+            <h1 id="previewRestaurant">Your Restaurant</h1>
+            <p id="previewInfo">A menu crafted with love.</p>
+            <div class="cover-line"></div>
+            <p class="cover-caption">EXPLORE OUR MENU</p>
+        </header>
+
+        <section class="digital-menu">
+            <div class="menu-intro">
+                <p class="eyebrow">MADE FOR YOU</p>
+                <h2>Our <span>Menu.</span></h2>
+                <p>Discover something delicious in every bite.</p>
+            </div>
+
+            <div id="previewCategories"></div>
+
+            <div id="emptyPreview" class="empty-preview" hidden>
+                <h3>Your menu is waiting.</h3>
+                <p>Add some dishes in the editor to see them here.</p>
+                <a href="/editor">Return to editor →</a>
+            </div>
+        </section>
+
+        <footer class="preview-footer">
+            <h2>Good food. Good moments.</h2>
+            <p id="footerRestaurant">DINE DESIGN</p>
+            <a href="/editor" class="edit-link">✦ Edit your menu</a>
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='preview.js') }}"></script>
+</body>
+</html>

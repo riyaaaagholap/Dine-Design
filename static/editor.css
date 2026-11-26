@@ -1,0 +1,342 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --cherry: #651D32;
+    --red: #B83245;
+    --orange: #F07848;
+    --peach: #F5B18F;
+    --ivory: #FFF4E9;
+    --cream: #FFFAF5;
+    --text: #351D25;
+    --muted: #927B7B;
+    --border: #EBDDD4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.editor-nav {
+    height: 76px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    color: var(--cherry);
+    font-size: 23px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--orange);
+}
+
+.nav-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.back-link {
+    color: var(--cherry);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.editor-container {
+    max-width: 1150px;
+    width: 88%;
+    margin: 65px auto;
+}
+
+.editor-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 38px;
+}
+
+.eyebrow {
+    color: var(--orange);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    margin-bottom: 12px;
+}
+
+.editor-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 58px);
+    color: var(--cherry);
+    margin: 0 0 12px;
+}
+
+.editor-heading h1 span {
+    color: var(--red);
+    font-style: italic;
+}
+
+.editor-heading p:not(.eyebrow) {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 570px;
+}
+
+.preview-button {
+    background: var(--cherry);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 14px 24px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.preview-button:hover {
+    background: var(--red);
+    transform: translateY(-2px);
+}
+
+.restaurant-summary {
+    background: var(--cherry);
+    color: white;
+    padding: 32px 38px;
+    border-radius: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 38px;
+}
+
+.restaurant-summary span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--peach);
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.restaurant-summary h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    margin: 0 0 8px;
+}
+
+.restaurant-summary p {
+    color: #EBD5D7;
+    font-size: 13px;
+    margin: 0;
+}
+
+.summary-theme {
+    text-align: right;
+}
+
+.summary-theme strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+}
+
+.menu-workspace {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 35px;
+}
+
+.workspace-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.workspace-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--cherry);
+    margin: 0;
+}
+
+.add-dish-button {
+    background: #FCE7DC;
+    color: var(--cherry);
+    border: 1px solid #F2C6B1;
+    padding: 12px 19px;
+    border-radius: 25px;
+    font-weight: 700;
+}
+
+.menu-stats {
+    display: flex;
+    gap: 45px;
+    padding: 25px 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 15px;
+}
+
+.menu-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.menu-stats strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--red);
+}
+
+.menu-stats span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.category-section {
+    padding: 23px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.category-heading h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--cherry);
+    margin: 0 0 17px;
+}
+
+.dish-card {
+    display: grid;
+    grid-template-columns: minmax(150px, 1fr) 120px minmax(180px, 1.3fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.dish-card input,
+.dish-card textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #FFFCF9;
+    color: var(--text);
+    font-size: 13px;
+    outline: none;
+}
+
+.dish-card input:focus,
+.dish-card textarea:focus {
+    border-color: var(--orange);
+}
+
+.dish-card textarea {
+    min-height: 48px;
+    resize: vertical;
+}
+
+.remove-dish {
+    border: none;
+    background: #FCE8E5;
+    color: #A52E3B;
+    border-radius: 7px;
+    padding: 10px 13px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.remove-dish:hover {
+    background: #F6D4D0;
+}
+
+.empty-menu {
+    text-align: center;
+    padding: 50px 20px;
+    color: var(--muted);
+}
+
+.empty-menu h3 {
+    color: var(--cherry);
+    font-family: 'Playfair Display', serif;
+}
+
+.editor-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-top: 30px;
+}
+
+.editor-footer p {
+    color: var(--cherry);
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+}
+
+@media (max-width: 760px) {
+    .editor-container {
+        width: 92%;
+        margin: 35px auto;
+    }
+
+    .editor-heading,
+    .restaurant-summary,
+    .editor-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .summary-theme {
+        text-align: left;
+    }
+
+    .menu-workspace {
+        padding: 20px;
+    }
+
+    .dish-card {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-label {
+        display: none;
+    }
+
+    .workspace-heading {
+        align-items: flex-start;
+    }
+}

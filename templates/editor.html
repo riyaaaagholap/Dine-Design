@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Editor | DINE DESIGN</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='editor.css') }}">
+</head>
+<body>
+    <nav class="editor-nav">
+        <a href="/" class="logo">DINE DESIGN<span>.</span></a>
+        <span class="nav-label">MENU EDITOR</span>
+        <a href="/builder" class="back-link">← Back to Studio</a>
+    </nav>
+
+    <main class="editor-container">
+        <header class="editor-heading">
+            <div>
+                <p class="eyebrow">YOUR MENU WORKSPACE</p>
+                <h1>Make it <span>delicious.</span></h1>
+                <p>Review your dishes, refine the details and create a menu that represents your restaurant.</p>
+            </div>
+            <button class="preview-button" id="previewMenu">Preview Menu →</button>
+        </header>
+
+        <section class="restaurant-summary">
+            <div>
+                <span>YOUR RESTAURANT</span>
+                <h2 id="restaurantName">Your Restaurant</h2>
+                <p id="restaurantInfo">Your cuisine · Your location</p>
+            </div>
+            <div class="summary-theme">
+                <span>SELECTED THEME</span>
+                <strong id="selectedTheme">Cherry Editorial</strong>
+            </div>
+        </section>
+
+        <section class="menu-workspace">
+            <div class="workspace-heading">
+                <div>
+                    <p class="eyebrow">MENU CONTENT</p>
+                    <h2>Your dishes</h2>
+                </div>
+                <button class="add-dish-button" id="addDish">+ Add a dish</button>
+            </div>
+
+            <div class="menu-stats">
+                <div><strong id="dishTotal">0</strong><span>Total dishes</span></div>
+                <div><strong id="categoryTotal">0</strong><span>Categories</span></div>
+            </div>
+
+            <div id="menuCategories"></div>
+
+            <div class="editor-footer">
+                <p>✦ Your menu. Your identity. Your creativity.</p>
+                <button class="preview-button" id="bottomPreview">Continue to Preview →</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='editor.js') }}"></script>
+</body>
+</html>
