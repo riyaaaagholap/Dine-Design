@@ -1,87 +1,87 @@
-document.addEventListener("DOMContentLoaded", function () {
 
-    const preferences = JSON.parse(
-        sessionStorage.getItem("dineDesignPreferences") || "{}"
-    );
+const savedMenu = sessionStorage.getItem("dineDesignMenu");
 
-    const menu = JSON.parse(
-        sessionStorage.getItem("dineDesignMenu") || "[]"
-    );
+const restaurantElement = document.getElementById("menuRestaurant");
+const cuisineElement = document.getElementById("menuCuisine");
+const taglineElement = document.getElementById("menuTagline");
+const contentElement = document.getElementById("menuContent");
 
-    const theme = sessionStorage.getItem("dineDesignTheme") || "Cherry Editorial";
+if (!savedMenu) {
+    alert("No menu found. Please create your menu first.");
+    window.location.href = "/builder";
+} else {
+    const menu = JSON.parse(savedMenu);
 
-    document.getElementById("previewRestaurant").textContent =
-        preferences.restaurantName || "Your Restaurant";
+    restaurantElement.textContent = menu.restaurantName;
+    cuisineElement.textContent = menu.cuisine.toUpperCase() + " CUISINE";
+    taglineElement.textContent = menu.tagline || "A little taste of something special";
 
-    document.getElementById("previewInfo").textContent =
-        [
-            preferences.cuisine,
-            preferences.restaurantType,
-            preferences.location
-        ].filter(Boolean).join(" · ") || "A menu crafted with love.";
-
-    document.getElementById("footerRestaurant").textContent =
-        preferences.restaurantName || "DINE DESIGN";
-
-    const container = document.getElementById("previewCategories");
-    const emptyPreview = document.getElementById("emptyPreview");
-
-    container.innerHTML = "";
-
-    if (!Array.isArray(menu) || menu.length === 0) {
-        emptyPreview.hidden = false;
-        return;
+    // Apply the selected design theme
+    if (menu.menuStyle === "Minimal Classic") {
+        document.documentElement.style.setProperty("--cherry", "#292929");
+        document.documentElement.style.setProperty("--red", "#555555");
+        document.documentElement.style.setProperty("--tangerine", "#B59A75");
+        document.documentElement.style.setProperty("--ivory", "#FFFFFF");
     }
 
-    emptyPreview.hidden = true;
+    if (menu.menuStyle === "Tangerine Pop") {
+        document.documentElement.style.setProperty("--cherry", "#8C351D");
+        document.documentElement.style.setProperty("--red", "#C34E27");
+        document.documentElement.style.setProperty("--tangerine", "#F07848");
+        document.documentElement.style.setProperty("--ivory", "#FFF5EB");
+    }
 
-    const categories = [...new Set(menu.map(dish => dish.category || "Our Menu"))];
+    // Group dishes by category
+    const categories = {};
 
-    categories.forEach(category => {
+    menu.dishes.forEach(dish => {
+        if (!categories[dish.category]) {
+            categories[dish.category] = [];
+        }
 
-        const section = document.createElement("section");
-        section.className = "preview-category";
+        categories[dish.category].push(dish);
+    });
 
-        const heading = document.createElement("h3");
+    // Display each category
+    Object.entries(categories).forEach(([category, dishes]) => {
+        const categorySection = document.createElement("section");
+        categorySection.className = "menu-category";
+
+        const heading = document.createElement("h2");
         heading.textContent = category;
 
-        section.appendChild(heading);
+        categorySection.appendChild(heading);
 
-        menu.forEach(dish => {
+        dishes.forEach(dish => {
+            const item = document.createElement("div");
+            item.className = "menu-item";
 
-            if ((dish.category || "Our Menu") !== category) return;
+            const info = document.createElement("div");
+            info.className = "menu-item-info";
 
-            const dishCard = document.createElement("article");
-            dishCard.className = "preview-dish";
+            const name = document.createElement("h3");
+            name.textContent = dish.name;
 
-            const details = document.createElement("div");
-            details.className = "dish-details";
+            info.appendChild(name);
 
-            const name = document.createElement("h4");
-            name.textContent = dish.name || "Unnamed Dish";
+            const dishDescription = dish.description || dish.ingredients;
 
-            const description = document.createElement("p");
-            description.textContent = dish.description || "";
+if (dishDescription) {
+    const description = document.createElement("p");
+    description.textContent = dishDescription;
+    info.appendChild(description);
+}
 
-            const price = document.createElement("div");
-            price.className = "dish-price";
-            price.textContent = "₹" + (dish.price || "0");
+            const price = document.createElement("span");
+            price.className = "menu-price";
+            price.textContent = "₹" + Number(dish.price).toLocaleString("en-IN");
 
-            details.appendChild(name);
-            details.appendChild(description);
+            item.appendChild(info);
+            item.appendChild(price);
 
-            dishCard.appendChild(details);
-            dishCard.appendChild(price);
-
-            section.appendChild(dishCard);
+            categorySection.appendChild(item);
         });
 
-        container.appendChild(section);
+        contentElement.appendChild(categorySection);
     });
-
-    document.getElementById("printMenu").addEventListener("click", function () {
-        window.print();
-    });
-
-    document.documentElement.dataset.theme = theme;
-});
+}

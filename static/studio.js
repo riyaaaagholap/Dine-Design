@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", function () {
 
     const panels = document.querySelectorAll(".wizard-panel");
@@ -55,15 +56,18 @@ document.addEventListener("DOMContentLoaded", function () {
             location: getValue("restaurantLocation"),
             targetAudience: getValue("targetAudience"),
             description: getValue("restaurantDescription"),
+
             menuType: getValue("menuType"),
             categories: getSelectedValues("categories"),
             dishCount: getValue("dishCount"),
             priceRange: getValue("priceRange"),
             dietaryPreference: getValue("dietaryPreference"),
             menuInstructions: getValue("menuInstructions"),
+
             theme: document.querySelector(
                 'input[name="menuTheme"]:checked'
             )?.value || "Cherry Editorial",
+
             themeInstructions: getValue("themeInstructions"),
             descriptionTone: getValue("descriptionTone")
         };
@@ -74,9 +78,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const review = {
             reviewRestaurant: p.restaurantName || "Your restaurant",
-            reviewBusiness: [p.restaurantType, p.cuisine].filter(Boolean).join(" · "),
+            reviewBusiness: `${p.restaurantType} · ${p.cuisine}`,
             reviewLocation: p.location,
-            reviewAudience: p.targetAudience ? `Target audience: ${p.targetAudience}` : "",
+            reviewAudience: p.targetAudience
+                ? `Target audience: ${p.targetAudience}` : "",
             reviewDescription: p.description,
             reviewMenuType: `Menu type: ${p.menuType}`,
             reviewDishCount: `Number of dishes: ${p.dishCount}`,
@@ -102,7 +107,10 @@ document.addEventListener("DOMContentLoaded", function () {
             const nextStep = Number(button.dataset.next) - 1;
 
             if (nextStep >= 0 && nextStep < panels.length) {
-                if (nextStep === 3) updateReview();
+                if (nextStep === 3) {
+                    updateReview();
+                }
+
                 showStep(nextStep);
             }
         });
@@ -126,6 +134,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (generateButton) {
         generateButton.addEventListener("click", async function () {
+
             if (!validateStep(currentStep)) return;
 
             const preferences = getPreferences();
@@ -150,17 +159,31 @@ document.addEventListener("DOMContentLoaded", function () {
                 const result = await response.json();
 
                 if (!response.ok || !result.success) {
-                    throw new Error(result.error || "Menu generation failed.");
+                    throw new Error(
+                        result.error || "Menu generation failed."
+                    );
                 }
 
-                sessionStorage.setItem("dineDesignPreferences", JSON.stringify(preferences));
-                sessionStorage.setItem("dineDesignMenu", JSON.stringify(result.menu));
-                sessionStorage.setItem("dineDesignTheme", preferences.theme);
+                sessionStorage.setItem(
+                    "dineDesignPreferences",
+                    JSON.stringify(preferences)
+                );
+
+                sessionStorage.setItem(
+                    "dineDesignMenu",
+                    JSON.stringify(result.menu)
+                );
+
+                sessionStorage.setItem(
+                    "dineDesignTheme",
+                    preferences.theme
+                );
 
                 window.location.href = "/editor";
 
             } catch (error) {
                 console.error("Menu generation error:", error);
+
                 alert(error.message || "Something went wrong. Please try again.");
 
                 generateButton.disabled = false;
